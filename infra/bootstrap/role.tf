@@ -1,3 +1,7 @@
+locals {
+  github_repo = "joesmiths2/live-match-feed"
+}
+
 data "aws_iam_policy_document" "github_trust" {
   statement {
     effect  = "Allow"
@@ -18,8 +22,8 @@ data "aws_iam_policy_document" "github_trust" {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
       values = [
-        "repo:joesmiths2/live-match-feed:pull_request",
-        "repo:joesmiths2/live-match-feed:ref:refs/heads/main",
+        "repo:${local.github_repo}:pull_request",
+        "repo:${local.github_repo}:ref:refs/heads/main",
       ]
     }
   }
