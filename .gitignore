@@ -28,6 +28,8 @@ npm-debug.log*
 *.tfstate
 *.tfstate.*
 *.tfvars
+*.tfvars.json
+*.tfplan
 
 # AI
 .kiro

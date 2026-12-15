@@ -22,11 +22,13 @@ jobs:
       - run: npm run typecheck
       - run: npm run test
 
+  # Proves GitHub can assume the AWS role in infra/bootstrap/role.tf.
+  # The role trusts only the triggers above (push to main, pull_request),
+  # and its name is also in role.tf. Change both together.
   aws-identity:
     runs-on: ubuntu-latest
     permissions:
       id-token: write
-      contents: read
     steps:
       - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:

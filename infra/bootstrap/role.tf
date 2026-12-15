@@ -18,6 +18,10 @@ data "aws_iam_policy_document" "github_trust" {
       values   = ["sts.amazonaws.com"]
     }
 
+    # These subjects only match the triggers in .github/workflows/ci.yml
+    # (push to main, pull_request). Fork PRs get no OIDC token on a public
+    # repo; revisit if the repo goes private and "send write tokens to
+    # workflows from pull requests" is turned on.
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
@@ -29,6 +33,8 @@ data "aws_iam_policy_document" "github_trust" {
   }
 }
 
+# The role name is also written in .github/workflows/ci.yml (aws-identity
+# job). Change both together.
 resource "aws_iam_role" "github_ci" {
   name               = "live-match-feed-github-ci"
   assume_role_policy = data.aws_iam_policy_document.github_trust.json
