@@ -1,5 +1,9 @@
 locals {
-  github_repo = "joesmiths2/live-match-feed"
+  # GitHub puts the numeric owner and repo IDs in the token's subject for this
+  # repo (immutable subject claims). Read it with:
+  #   gh api repos/joesmiths2/live-match-feed/actions/oidc/customization/sub
+  # The value is sub_claim_prefix without the leading "repo:".
+  github_repo = "joesmiths2@138124195/live-match-feed@1486489095"
 }
 
 data "aws_iam_policy_document" "github_trust" {
