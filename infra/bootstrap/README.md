@@ -14,8 +14,7 @@ Everything runs from your laptop with your personal AWS profile.
 
 1. Copy `terraform.tfvars.example` to `terraform.tfvars` and fill in your own values. The real file is gitignored.
 2. Check which account you are signed in to: `AWS_PROFILE=joe-personal aws sts get-caller-identity`
-3. `AWS_PROFILE=joe-personal terraform plan`, then `apply`.
-
+3. `AWS_PROFILE=joe-personal terraform init`, then `plan`, then `apply`.
 `allowed_account_ids` in `providers.tf` makes Terraform refuse to run against any other account.
 
 ## State is local
